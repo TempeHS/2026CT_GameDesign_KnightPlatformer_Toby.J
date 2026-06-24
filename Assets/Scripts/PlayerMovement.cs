@@ -26,6 +26,15 @@ public class PlayerMovement : MonoBehaviour
     private float dashDuration = 0.2f;
     private float dashCooldown = 1f;
 
+    [Header("WallJumping")]
+    private bool isWallSliding;
+    private float wallSlidingSpeed = 2f;
+    [SerializeField] private Transform wallCheck;
+    [SerializeField] private LayerMask wallLayer;
+
+
+
+
     [SerializeField] private TrailRenderer tr;
 
 
@@ -38,11 +47,20 @@ public class PlayerMovement : MonoBehaviour
 
     [SerializeField] private Rigidbody2D rb;
 
+    void OnDrawGizmos()
+    {
+    Gizmos.color = Color.red;
+    Gizmos.DrawWireSphere(wallCheck.position, 0.3f);
+    }
 
 
 
     void Update()
     {
+
+        Debug.Log("Walled: " + isWalled());
+        moveInput = Input.GetAxisRaw("Horizontal");
+
         if(isDashing)
         {
             return;
@@ -56,12 +74,7 @@ public class PlayerMovement : MonoBehaviour
         {
             StartCoroutine(Dash());
         }
-    
-        
-    
-
-
-
+        WallSlide();
         Flip();
     }
 
@@ -88,12 +101,17 @@ public class PlayerMovement : MonoBehaviour
 
    private void FixedUpdate()
     {
-        if (isDashing)
+        if (isWallSliding){
             return;
+        }
 
-        rb.linearVelocity = new Vector2(horizontal * speed, rb.linearVelocity.y);
+        if (isDashing){
+            return;
+        }
+
 
         float targetSpeed = moveInput * moveSpeed;
+
 
         if (Mathf.Abs(moveInput) > 0.1f)
         {
@@ -124,6 +142,26 @@ public class PlayerMovement : MonoBehaviour
             transform.localScale = localScale;
         }
     }
+
+    private bool isWalled()
+    {
+        return Physics2D.OverlapCircle(wallCheck.position, 0.3f, wallLayer);  
+    }
+
+    private void WallSlide()
+    {
+        if (isWalled() && !IsGrounded() && Mathf.Abs(horizontal) > 0.1f)
+        {
+            isWallSliding = true;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, -wallSlidingSpeed, float.MaxValue));
+        }
+        else
+        {
+            isWallSliding = false;
+        }
+
+    }
+
 
 
     private IEnumerator Dash()

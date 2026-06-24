@@ -269,7 +269,7 @@ GameObject:
   - component: {fileID: 73130173}
   - component: {fileID: 73130172}
   m_Layer: 6
-  m_Name: Ground (12)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -540,8 +540,8 @@ GameObject:
   - component: {fileID: 101923720}
   - component: {fileID: 101923722}
   - component: {fileID: 101923721}
-  m_Layer: 6
-  m_Name: Ground (8)
+  m_Layer: 7
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -813,7 +813,7 @@ GameObject:
   - component: {fileID: 124980195}
   - component: {fileID: 124980194}
   m_Layer: 6
-  m_Name: Ground (3)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -947,7 +947,7 @@ GameObject:
   - component: {fileID: 139694509}
   - component: {fileID: 139694508}
   m_Layer: 6
-  m_Name: Ground (17)
+  m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1962,7 +1962,7 @@ GameObject:
   - component: {fileID: 491513033}
   - component: {fileID: 491513032}
   m_Layer: 6
-  m_Name: Ground (14)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3199,7 +3199,7 @@ GameObject:
   - component: {fileID: 582041240}
   - component: {fileID: 582041239}
   m_Layer: 6
-  m_Name: Ground (16)
+  m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4000,7 +4000,7 @@ GameObject:
   - component: {fileID: 680062008}
   - component: {fileID: 680062007}
   m_Layer: 6
-  m_Name: Ground (11)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4272,7 +4272,7 @@ GameObject:
   - component: {fileID: 706796522}
   - component: {fileID: 706796521}
   m_Layer: 6
-  m_Name: Ground (15)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4406,7 +4406,7 @@ GameObject:
   - component: {fileID: 748730004}
   - component: {fileID: 748730003}
   m_Layer: 6
-  m_Name: Ground (4)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4540,7 +4540,7 @@ GameObject:
   - component: {fileID: 792012386}
   - component: {fileID: 792012385}
   m_Layer: 6
-  m_Name: Ground (13)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4950,7 +4950,7 @@ GameObject:
   - component: {fileID: 856299823}
   - component: {fileID: 856299824}
   m_Layer: 6
-  m_Name: Ground (1)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5222,7 +5222,7 @@ GameObject:
   - component: {fileID: 925104128}
   - component: {fileID: 925104127}
   m_Layer: 6
-  m_Name: Ground (19)
+  m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5356,7 +5356,7 @@ GameObject:
   - component: {fileID: 959489531}
   - component: {fileID: 959489532}
   m_Layer: 6
-  m_Name: Ground
+  m_Name: LevelBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5627,8 +5627,8 @@ GameObject:
   - component: {fileID: 1038218670}
   - component: {fileID: 1038218672}
   - component: {fileID: 1038218671}
-  m_Layer: 6
-  m_Name: Ground (5)
+  m_Layer: 7
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6398,7 +6398,6 @@ GameObject:
   - component: {fileID: 1171659914}
   - component: {fileID: 1171659919}
   - component: {fileID: 1171659920}
-  - component: {fileID: 1171659921}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -6419,7 +6418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   jumpAction:
-    m_Name: 
+    m_Name: Jump
     m_Type: 0
     m_ExpectedControlType: 
     m_Id: 821a52a9-c09d-4a5b-8295-3e00a413360c
@@ -6436,6 +6435,10 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  wallCheck: {fileID: 1203973924}
+  wallLayer:
+    serializedVersion: 2
+    m_Bits: 192
   tr: {fileID: 1171659920}
   rb: {fileID: 1171659916}
 --- !u!212 &1171659915
@@ -6581,6 +6584,7 @@ Transform:
   m_Children:
   - {fileID: 623243968}
   - {fileID: 519420032}
+  - {fileID: 1203973924}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1171659919
@@ -6711,36 +6715,6 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
---- !u!114 &1171659921
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1171659913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  m_NotificationBehavior: 0
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents: []
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: Keyboard&Mouse
-  m_DefaultActionMap: df70fa95-8a34-4494-b137-73ab6b9c7d37
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!1 &1179481912
 GameObject:
   m_ObjectHideFlags: 0
@@ -6753,7 +6727,7 @@ GameObject:
   - component: {fileID: 1179481915}
   - component: {fileID: 1179481916}
   m_Layer: 6
-  m_Name: Ground (2)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7151,6 +7125,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!1 &1203973923
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1203973924}
+  m_Layer: 0
+  m_Name: WallCheck
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1203973924
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203973923}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1171659918}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1245153263
 GameObject:
   m_ObjectHideFlags: 0
@@ -7991,7 +7996,7 @@ GameObject:
   - component: {fileID: 1351224674}
   - component: {fileID: 1351224673}
   m_Layer: 6
-  m_Name: Ground (9)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8953,7 +8958,7 @@ GameObject:
   - component: {fileID: 1478843499}
   - component: {fileID: 1478843498}
   m_Layer: 6
-  m_Name: Ground (18)
+  m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9674,7 +9679,7 @@ GameObject:
   - component: {fileID: 1780957241}
   - component: {fileID: 1780957240}
   m_Layer: 6
-  m_Name: Ground (10)
+  m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10222,7 +10227,7 @@ GameObject:
   - component: {fileID: 1814467830}
   - component: {fileID: 1814467829}
   m_Layer: 6
-  m_Name: Ground (20)
+  m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10494,7 +10499,7 @@ GameObject:
   - component: {fileID: 1881734790}
   - component: {fileID: 1881734789}
   m_Layer: 6
-  m_Name: Ground (6)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10766,7 +10771,7 @@ GameObject:
   - component: {fileID: 1952417999}
   - component: {fileID: 1952417998}
   m_Layer: 6
-  m_Name: Ground (7)
+  m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
