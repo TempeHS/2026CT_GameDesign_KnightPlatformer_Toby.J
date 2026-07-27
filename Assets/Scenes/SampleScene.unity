@@ -6426,19 +6426,22 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
-  moveSpeed: 8
-  acceleration: 12
-  deceleration: 10
-  jumpingPower: 16
+  moveSpeed: 12
+  acceleration: 25
+  deceleration: 20
+  jumpingPower: 12
   groundCheck: {fileID: 623243968}
   groundCheckRadius: 0.2
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
+  wallJumpForce: 16
+  wallJumpHorizontalForce: 12
   wallCheck: {fileID: 1203973924}
   wallLayer:
     serializedVersion: 2
     m_Bits: 192
+  slamSpeed: 25
   tr: {fileID: 1171659920}
   rb: {fileID: 1171659916}
 --- !u!212 &1171659915
