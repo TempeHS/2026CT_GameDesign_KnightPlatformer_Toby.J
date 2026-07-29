@@ -29,13 +29,15 @@ public class PlayerMovement : MonoBehaviour
     [Header("WallJumping")]
     private bool isWallSliding;
     private float wallSlidingSpeed = 2f;
-    public float wallJumpForce = 16f;
-    public float wallJumpHorizontalForce = 12f;
+    public float wallJumpForce = 20f;
+    //public float wallJumpHorizontalForce = 12f; dont think i need this
     private bool isWallJumping;
     private float wallJumpDuration = 0.2f;
     [SerializeField] private Transform wallCheck;
     [SerializeField] private LayerMask wallLayer;
 
+    private bool hasWallJumped = false;
+    private bool wasWalledLastFrame = false;
 
     [Header("Slamming")]
     public float slamSpeed = 25f;
@@ -51,22 +53,19 @@ public class PlayerMovement : MonoBehaviour
     private float speed = 8f;
     private bool isFacingRight = true;
 
+    private float originalGravity;
+
+
     [SerializeField] private Rigidbody2D rb;
-
-
-    void OnDrawGizmos()
-    {
-    Gizmos.color = Color.red;
-    Gizmos.DrawWireSphere(wallCheck.position, 0.3f);
-    }
 
 
 
     void Update()
     {
+        Debug.Log($"WallSlide: sliding={isWallSliding} vel={rb.velocity}");
+
     
         isGrounded = IsGrounded();
-        Debug.Log("Walled: " + isWalled());
         moveInput = Input.GetAxisRaw("Horizontal");
 
         if(isDashing)
@@ -76,17 +75,25 @@ public class PlayerMovement : MonoBehaviour
 
         horizontal = Input.GetAxisRaw("Horizontal");
 
+        bool currentlyWalled = isWalled();
+        if (currentlyWalled && !wasWalledLastFrame)
+        {
+            hasWallJumped = false;
+        }
+        wasWalledLastFrame = currentlyWalled;
+
 
         if (Input.GetButtonDown("Jump") && IsGrounded())
-        {
+        {         
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
         }
 
-        if (isWalled() && !IsGrounded() && Input.GetButtonDown("Jump"))
+        if (isWalled() && !IsGrounded() && Input.GetButtonDown("Jump") && !hasWallJumped)
         {
             WallJump();
         }
 
+        
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
             dashRoutine = StartCoroutine(Dash());
@@ -100,8 +107,12 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (isGrounded && isSlamming)
-        {}
+        {
             LandSlam();
+            return;
+        
+        }
+    
 
 
         wallCheck.localPosition = new Vector3(isFacingRight ? 0.5f : -0.5f, 0f, 0f);
@@ -128,12 +139,26 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (isWallSliding || isDashing || isSlamming)
-        return;
+        if (isSlamming)
+        {
+            rb.linearVelocity = new Vector2(0f, -slamSpeed);
+            return;
+        }
 
+        if (isDashing)
+        {
+            return;
+        }
 
         float targetSpeed = moveInput * moveSpeed;
 
+        if (isWallSliding)
+        {
+            float allowedX = Mathf.Lerp(rb.velocity.x, targetSpeed, 8f * Time.fixedDeltaTime);
+            float clampedY = Mathf.Clamp(rb.velocity.y, -wallSlidingSpeed, float.MaxValue);
+            rb.velocity = new Vector2(allowedX, clampedY);
+            return;
+        }
 
         if (Mathf.Abs(moveInput) > 0.1f)
         {  
@@ -170,10 +195,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void WallSlide()
     {
-        if (isWalled() && !IsGrounded() && Mathf.Abs(horizontal) > 0.1f)
+        if (isWalled() && !IsGrounded() && rb.linearVelocity.y < 0f)
         {
             isWallSliding = true;
-            rb.linearVelocity = new Vector2(rb.linearVelocity.x, Mathf.Clamp(rb.linearVelocity.y, -wallSlidingSpeed, float.MaxValue));
+            float clampedY = Mathf.Clamp(rb.velocity.y, -wallSlidingSpeed, float.MaxValue);
+            rb.velocity = new Vector2(rb.velocity.x, clampedY);
         }
         else
         {
@@ -184,11 +210,17 @@ public class PlayerMovement : MonoBehaviour
 
     private void WallJump()
     {
+        hasWallJumped = true;
         isWallJumping = true;
 
-        float jumpDirection = isFacingRight ? -1f : 1f;
+        float angleRad = 45f * Mathf.Deg2Rad;
+        float angleDeg = 45f;
+        float strength = wallJumpForce;
+        float vx = Mathf.Cos(angleRad) * strength;
+        float vy = Mathf.Sin(angleRad) * strength;
 
-        rb.linearVelocity = new Vector2(jumpDirection *wallJumpHorizontalForce, wallJumpForce);
+        float jumpDirection = isFacingRight ? -1f : 1f;
+        rb.linearVelocity = new Vector2(jumpDirection * vx, vy);
 
         if (isFacingRight && jumpDirection < 0 || !isFacingRight && jumpDirection > 0)
         {
@@ -208,12 +240,9 @@ public class PlayerMovement : MonoBehaviour
         isWallJumping = false;
     }
 
-
-
     private IEnumerator Dash()
     {
         isDashing = true;
-        float originalGravity = rb.gravityScale;
 
         tr.emitting = true;
         rb.gravityScale = 0f;   
@@ -223,9 +252,11 @@ public class PlayerMovement : MonoBehaviour
 
         yield return new WaitForSeconds(dashDuration);
 
-        if (!isSlamming) {
+        if (!isSlamming) 
+        {
             rb.gravityScale = originalGravity;
         }
+
         tr.emitting = false;
         isDashing = false;
         dashRoutine = null;
@@ -233,27 +264,18 @@ public class PlayerMovement : MonoBehaviour
     }
 
 
-
-     void StartSlam()
+    void StartSlam()
     {
-        if (dashRoutine != null)
-        {
-            StopCoroutine(dashRoutine);
-            dashRoutine = null;
-
-            isDashing = false;
-            tr.emitting = false;
-            
-            rb.gravityScale = 1f;
-        }
-
         isSlamming = true;
+
         rb.linearVelocity = new Vector2(0f, -slamSpeed);
     }
 
     void LandSlam()
     {
         isSlamming = false;
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+
         //add like camera SHAKE STUFF
     }
 }
