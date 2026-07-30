@@ -36,10 +36,15 @@ public class GameController : MonoBehaviour
     {
         playerRb.linearVelocity = Vector2.zero;
         playerRb.simulated = false;
-        transform.localScale = Vector3.zero;
+        var sr = GetComponent<SpriteRenderer>();
+        if (sr != null) sr.enabled = false;
+        var col = GetComponent<Collider2D>();
+        if (col != null) col.enabled = false;
         yield return new WaitForSeconds(duration);
         transform.position = startPos;
-        transform.localScale = originalScale;
+        if (sr != null) sr.enabled = true;
+        if (col != null) col.enabled = true;
+        playerRb.linearVelocity = Vector2.zero;
         playerRb.simulated = true;
     }
 }

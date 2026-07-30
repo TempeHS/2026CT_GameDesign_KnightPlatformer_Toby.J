@@ -26,11 +26,9 @@ public class PlayerMovement : MonoBehaviour
     private float dashDuration = 0.2f;
     private float dashCooldown = 1f;
 
-    [Header("WallJumping")]
+    [Header("Walls")]
     private bool isWallSliding;
     private float wallSlidingSpeed = 2f;
-    public float wallJumpForce = 20f;
-    //public float wallJumpHorizontalForce = 12f; dont think i need this
     private bool isWallJumping;
     private float wallJumpDuration = 0.2f;
     [SerializeField] private Transform wallCheck;
@@ -59,6 +57,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Rigidbody2D rb;
 
 
+    void Start()
+    {
+        originalGravity = rb.gravityScale;
+    }
 
     void Update()
     {
@@ -94,14 +96,14 @@ public class PlayerMovement : MonoBehaviour
         }
 
         
-        if (Input.GetKeyDown(KeyCode.LeftShift))
+        if (Input.GetKeyDown(KeyCode.LeftShift) && !isWallSliding && !isSlamming)
         {
             dashRoutine = StartCoroutine(Dash());
         }
         WallSlide();
         Flip();
 
-        if (!isGrounded && Input.GetKeyDown(KeyCode.Q) && !isSlamming)
+        if (!isGrounded && Input.GetKeyDown(KeyCode.Q))
         {
             StartSlam();
         }
@@ -110,11 +112,8 @@ public class PlayerMovement : MonoBehaviour
         {
             LandSlam();
             return;
-        
         }
     
-
-
         wallCheck.localPosition = new Vector3(isFacingRight ? 0.5f : -0.5f, 0f, 0f);
     
     }
@@ -190,7 +189,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isWalled()
     {
-        return Physics2D.OverlapCircle(wallCheck.position, 0.3f, wallLayer);  
+        return Physics2D.OverlapCircle(wallCheck.position, 0.5f, wallLayer);  
     }
 
     private void WallSlide()
@@ -213,9 +212,8 @@ public class PlayerMovement : MonoBehaviour
         hasWallJumped = true;
         isWallJumping = true;
 
-        float angleRad = 45f * Mathf.Deg2Rad;
-        float angleDeg = 45f;
-        float strength = wallJumpForce;
+        float angleRad = 45f;
+        float strength = 20f;
         float vx = Mathf.Cos(angleRad) * strength;
         float vy = Mathf.Sin(angleRad) * strength;
 
@@ -243,20 +241,14 @@ public class PlayerMovement : MonoBehaviour
     private IEnumerator Dash()
     {
         isDashing = true;
-
-        tr.emitting = true;
-        rb.gravityScale = 0f;   
+        tr.emitting = true;  
 
         float direction = isFacingRight ? 1f : -1f;
-        rb.linearVelocity = new Vector2(direction * dashSpeed, 0f);
+        rb.linearVelocity = new Vector2(direction * dashSpeed, rb.linearVelocity.y);
 
         yield return new WaitForSeconds(dashDuration);
 
-        if (!isSlamming) 
-        {
-            rb.gravityScale = originalGravity;
-        }
-
+        
         tr.emitting = false;
         isDashing = false;
         dashRoutine = null;
