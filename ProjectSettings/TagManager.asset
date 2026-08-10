@@ -3,8 +3,7 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags:
-  - Obstacle
+  tags: []
   layers:
   - Default
   - TransparentFX
@@ -12,8 +11,8 @@ TagManager:
   - 
   - Water
   - UI
-  - Ground
-  - Wall
+  - 
+  - 
   - 
   - 
   - 
@@ -41,6 +40,42 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: bg1
+    uniqueID: 2774253939
+    locked: 0
+  - name: bg2
+    uniqueID: 2802656365
+    locked: 0
+  - name: 3
+    uniqueID: 2233536295
+    locked: 0
+  - name: 4
+    uniqueID: 500519015
+    locked: 0
+  - name: 5
+    uniqueID: 2223873767
+    locked: 0
+  - name: 6
+    uniqueID: 1854161651
+    locked: 0
+  - name: 7
+    uniqueID: 823886901
+    locked: 0
+  - name: 8
+    uniqueID: 1519813235
+    locked: 0
+  - name: 9
+    uniqueID: 3375919457
+    locked: 0
+  - name: 10
+    uniqueID: 1052806665
+    locked: 0
+  - name: BGFRONTOF
+    uniqueID: 1320949361
+    locked: 0
+  - name: fg
+    uniqueID: 176962803
     locked: 0
   m_RenderingLayers:
   - Default
