@@ -268,7 +268,7 @@ GameObject:
   - component: {fileID: 73130171}
   - component: {fileID: 73130173}
   - component: {fileID: 73130172}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -540,7 +540,7 @@ GameObject:
   - component: {fileID: 101923720}
   - component: {fileID: 101923722}
   - component: {fileID: 101923721}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -812,7 +812,7 @@ GameObject:
   - component: {fileID: 124980193}
   - component: {fileID: 124980195}
   - component: {fileID: 124980194}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1137,7 +1137,7 @@ GameObject:
   - component: {fileID: 139694507}
   - component: {fileID: 139694509}
   - component: {fileID: 139694508}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2256,7 +2256,7 @@ GameObject:
   - component: {fileID: 491513031}
   - component: {fileID: 491513033}
   - component: {fileID: 491513032}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3613,7 +3613,7 @@ GameObject:
   - component: {fileID: 582041238}
   - component: {fileID: 582041240}
   - component: {fileID: 582041239}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4208,8 +4208,8 @@ Transform:
   m_GameObject: {fileID: 623243967}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.62, z: 0}
-  m_LocalScale: {x: 0.7875, y: 0.7875, z: 1}
+  m_LocalPosition: {x: 0, y: -1, z: 0}
+  m_LocalScale: {x: 100, y: 100, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1171659918}
@@ -4599,7 +4599,7 @@ GameObject:
   - component: {fileID: 680062006}
   - component: {fileID: 680062008}
   - component: {fileID: 680062007}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4871,7 +4871,7 @@ GameObject:
   - component: {fileID: 706796520}
   - component: {fileID: 706796522}
   - component: {fileID: 706796521}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5196,7 +5196,7 @@ GameObject:
   - component: {fileID: 748730002}
   - component: {fileID: 748730004}
   - component: {fileID: 748730003}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5330,7 +5330,7 @@ GameObject:
   - component: {fileID: 792012384}
   - component: {fileID: 792012386}
   - component: {fileID: 792012385}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5844,7 +5844,7 @@ GameObject:
   - component: {fileID: 856299821}
   - component: {fileID: 856299823}
   - component: {fileID: 856299824}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6310,7 +6310,7 @@ GameObject:
   - component: {fileID: 925104126}
   - component: {fileID: 925104128}
   - component: {fileID: 925104127}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6444,7 +6444,7 @@ GameObject:
   - component: {fileID: 959489529}
   - component: {fileID: 959489531}
   - component: {fileID: 959489532}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: LevelBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6820,7 +6820,7 @@ GameObject:
   - component: {fileID: 1038218670}
   - component: {fileID: 1038218672}
   - component: {fileID: 1038218671}
-  m_Layer: 7
+  m_Layer: 6
   m_Name: Wall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7797,14 +7797,14 @@ MonoBehaviour:
   deceleration: 20
   jumpingPower: 15
   groundCheck: {fileID: 623243968}
-  groundCheckRadius: 0.2
+  groundCheckRadius: 0.5
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   wallCheck: {fileID: 1203973924}
   wallLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   slamSpeed: 25
   tr: {fileID: 1171659920}
   rb: {fileID: 1171659916}
@@ -8092,7 +8092,7 @@ GameObject:
   - component: {fileID: 1179481913}
   - component: {fileID: 1179481915}
   - component: {fileID: 1179481916}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8671,7 +8671,7 @@ GameObject:
   - component: {fileID: 1264300126}
   - component: {fileID: 1264300128}
   - component: {fileID: 1264300127}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20669,7 +20669,7 @@ GameObject:
   - component: {fileID: 1351224672}
   - component: {fileID: 1351224673}
   - component: {fileID: 1351224674}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -21493,7 +21493,7 @@ GameObject:
   - component: {fileID: 1478843497}
   - component: {fileID: 1478843499}
   - component: {fileID: 1478843498}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -22853,7 +22853,7 @@ GameObject:
   - component: {fileID: 1780957239}
   - component: {fileID: 1780957241}
   - component: {fileID: 1780957240}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Platform
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -23488,7 +23488,7 @@ GameObject:
   - component: {fileID: 1814467828}
   - component: {fileID: 1814467830}
   - component: {fileID: 1814467829}
-  m_Layer: 6
+  m_Layer: 3
   m_Name: Ramp
   m_TagString: Untagged
   m_Icon: {fileID: 0}

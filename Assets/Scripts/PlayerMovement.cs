@@ -64,9 +64,8 @@ public class PlayerMovement : MonoBehaviour
 
     void Update()
     {
-        Debug.Log($"WallSlide: sliding={isWallSliding} vel={rb.velocity}");
-
-    
+        Debug.Log($"WallSlide: sliding={isWallSliding} vel={rb.linearVelocity}");
+        Debug.Log("Grounded = " + IsGrounded());
         isGrounded = IsGrounded();
         moveInput = Input.GetAxisRaw("Horizontal");
 
@@ -153,9 +152,9 @@ public class PlayerMovement : MonoBehaviour
 
         if (isWallSliding)
         {
-            float allowedX = Mathf.Lerp(rb.velocity.x, targetSpeed, 8f * Time.fixedDeltaTime);
-            float clampedY = Mathf.Clamp(rb.velocity.y, -wallSlidingSpeed, float.MaxValue);
-            rb.velocity = new Vector2(allowedX, clampedY);
+            float allowedX = Mathf.Lerp(rb.linearVelocity.x, targetSpeed, 8f * Time.fixedDeltaTime);
+            float clampedY = Mathf.Clamp(rb.linearVelocity.y, -wallSlidingSpeed, float.MaxValue);
+            rb.linearVelocity = new Vector2(allowedX, clampedY);
             return;
         }
 
@@ -173,7 +172,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.5f, groundLayer);
+        return Physics2D.OverlapCircle(groundCheck.position, 0.15f, groundLayer);
     }
 
     private void Flip()
@@ -194,11 +193,13 @@ public class PlayerMovement : MonoBehaviour
 
     private void WallSlide()
     {
+        if (isWallJumping) return;
+
         if (isWalled() && !IsGrounded() && rb.linearVelocity.y < 0f)
         {
             isWallSliding = true;
-            float clampedY = Mathf.Clamp(rb.velocity.y, -wallSlidingSpeed, float.MaxValue);
-            rb.velocity = new Vector2(rb.velocity.x, clampedY);
+            float clampedY = Mathf.Clamp(rb.linearVelocity.y, -wallSlidingSpeed, float.MaxValue);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, clampedY);
         }
         else
         {
