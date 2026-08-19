@@ -40,6 +40,8 @@ public class PlayerMovement : MonoBehaviour
     [Header("Slamming")]
     public float slamSpeed = 25f;
     private bool isSlamming = false;
+    [SerializeField] private LayerMask slamBreakLayer;
+    [SerializeField] private float slamTileReEnableDelay = 0.2f;
 
     [SerializeField] private TrailRenderer tr;
     private Coroutine dashRoutine;
@@ -274,5 +276,29 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
 
         //add like camera SHAKE STUFF
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (((1 << collision.gameObject.layer) & slamBreakLayer) == 0)
+            return;
+
+        if (!isSlamming)
+            return;
+
+        Collider2D tileCol = collision.collider;
+        if (tileCol != null)
+        {
+            StartCoroutine(DisableTileColliderTemporarily(tileCol));
+        }
+    }
+
+        private IEnumerator DisableTileColliderTemporarily(Collider2D tileCol)
+    {   
+        tileCol.enabled = false;
+
+        yield return new WaitForSeconds(slamTileReEnableDelay);
+
+        tileCol.enabled = true;
     }
 }
