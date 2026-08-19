@@ -78,5 +78,8 @@ TagManager:
   - name: fg
     uniqueID: 176962803
     locked: 0
+  - name: megafront
+    uniqueID: 53297979
+    locked: 0
   m_RenderingLayers:
   - Default

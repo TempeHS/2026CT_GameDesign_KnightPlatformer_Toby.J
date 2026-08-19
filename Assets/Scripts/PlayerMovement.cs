@@ -1,6 +1,6 @@
-using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -31,11 +31,11 @@ public class PlayerMovement : MonoBehaviour
     private float wallSlidingSpeed = 2f;
     private bool isWallJumping;
     private float wallJumpDuration = 0.2f;
+    private bool hasWallJumped = false;
+    private bool wasWalledLastFrame = false;
     [SerializeField] private Transform wallCheck;
     [SerializeField] private LayerMask wallLayer;
 
-    private bool hasWallJumped = false;
-    private bool wasWalledLastFrame = false;
 
     [Header("Slamming")]
     public float slamSpeed = 25f;
@@ -65,15 +65,8 @@ public class PlayerMovement : MonoBehaviour
     void Update()
     {
         Debug.Log($"WallSlide: sliding={isWallSliding} vel={rb.linearVelocity}");
-        Debug.Log("Grounded = " + IsGrounded());
         isGrounded = IsGrounded();
         moveInput = Input.GetAxisRaw("Horizontal");
-
-        if(isDashing)
-        {
-            return;
-        }
-
         horizontal = Input.GetAxisRaw("Horizontal");
 
         bool currentlyWalled = isWalled();
@@ -85,7 +78,8 @@ public class PlayerMovement : MonoBehaviour
 
 
         if (Input.GetButtonDown("Jump") && IsGrounded())
-        {         
+        {
+
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpingPower);
         }
 
@@ -94,7 +88,8 @@ public class PlayerMovement : MonoBehaviour
             WallJump();
         }
 
-        
+
+
         if (Input.GetKeyDown(KeyCode.LeftShift) && !isWallSliding && !isSlamming)
         {
             dashRoutine = StartCoroutine(Dash());
@@ -112,9 +107,11 @@ public class PlayerMovement : MonoBehaviour
             LandSlam();
             return;
         }
-    
+
+
         wallCheck.localPosition = new Vector3(isFacingRight ? 0.5f : -0.5f, 0f, 0f);
-    
+
+
     }
 
     private void HandleJumpInput(InputAction.CallbackContext ctx)
@@ -128,11 +125,13 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         jumpAction.performed += HandleJumpInput;
+        jumpAction.Enable();
     }
 
     private void OnDisable()
     {
         jumpAction.performed -= HandleJumpInput;
+        jumpAction.Disable();
     }
 
     private void FixedUpdate()
@@ -159,11 +158,13 @@ public class PlayerMovement : MonoBehaviour
         }
 
         if (Mathf.Abs(moveInput) > 0.1f)
-        {  
+        {
+
             currentVelocityX = Mathf.Lerp(rb.linearVelocity.x, targetSpeed, acceleration * Time.fixedDeltaTime);
         }
         else
-        { 
+        {
+
             currentVelocityX = Mathf.Lerp(rb.linearVelocity.x, 0, deceleration * Time.fixedDeltaTime);
         }
 
@@ -172,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, 0.15f, groundLayer);
+        return Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
     }
 
     private void Flip()
@@ -188,7 +189,8 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isWalled()
     {
-        return Physics2D.OverlapCircle(wallCheck.position, 0.5f, wallLayer);  
+        return Physics2D.OverlapCircle(wallCheck.position, 0.5f, wallLayer);
+
     }
 
     private void WallSlide()
@@ -242,14 +244,16 @@ public class PlayerMovement : MonoBehaviour
     private IEnumerator Dash()
     {
         isDashing = true;
-        tr.emitting = true;  
+        tr.emitting = true;
+
 
         float direction = isFacingRight ? 1f : -1f;
         rb.linearVelocity = new Vector2(direction * dashSpeed, rb.linearVelocity.y);
 
         yield return new WaitForSeconds(dashDuration);
 
-        
+
+
         tr.emitting = false;
         isDashing = false;
         dashRoutine = null;
@@ -259,8 +263,8 @@ public class PlayerMovement : MonoBehaviour
 
     void StartSlam()
     {
+        if (isSlamming) return;
         isSlamming = true;
-
         rb.linearVelocity = new Vector2(0f, -slamSpeed);
     }
 
