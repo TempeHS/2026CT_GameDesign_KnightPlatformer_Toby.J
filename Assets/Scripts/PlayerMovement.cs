@@ -5,9 +5,8 @@ using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
 {
-    [Header("Input References")]
-    [SerializeField]
-    private InputAction jumpAction;
+    [Header("Input")]
+    [SerializeField] private InputAction jumpAction;
 
     [Header("Movement")]
     public float moveSpeed = 8f;
@@ -41,7 +40,6 @@ public class PlayerMovement : MonoBehaviour
     public float slamSpeed = 25f;
     private bool isSlamming = false;
     [SerializeField] private LayerMask slamBreakLayer;
-    [SerializeField] private float slamTileReEnableDelay = 0.2f;
 
     [SerializeField] private TrailRenderer tr;
     private Coroutine dashRoutine;
@@ -175,7 +173,9 @@ public class PlayerMovement : MonoBehaviour
 
     private bool IsGrounded()
     {
-        return Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        bool ifSlamTile = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, slamBreakLayer);
+        bool ifGround =  Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
+        return ifGround || ifSlamTile;
     }
 
     private void Flip()
@@ -280,25 +280,19 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (((1 << collision.gameObject.layer) & slamBreakLayer) == 0)
+        if (((1 << collision.collider.gameObject.layer) & slamBreakLayer) == 0)
             return;
 
         if (!isSlamming)
             return;
 
-        Collider2D tileCol = collision.collider;
-        if (tileCol != null)
-        {
-            StartCoroutine(DisableTileColliderTemporarily(tileCol));
-        }
+        StartCoroutine(DisableTileCollider(collision.collider));
     }
 
-        private IEnumerator DisableTileColliderTemporarily(Collider2D tileCol)
+    private IEnumerator DisableTileCollider(Collider2D tileCol)
     {   
         tileCol.enabled = false;
-
-        yield return new WaitForSeconds(slamTileReEnableDelay);
-
+        yield return new WaitForSeconds(0.2f);
         tileCol.enabled = true;
     }
 }
